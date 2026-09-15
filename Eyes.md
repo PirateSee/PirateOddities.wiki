@@ -13,9 +13,9 @@ If a closed eye animation is provided, it will play while the player is sleeping
 # Simple Usage
 
 Simple eye object, automatically setting up two eyes:
-
-	local eyes = Eyes.new(element, element2, blink, closeEye, left, right, up, down)
-
+```lua
+local eyes = Eyes.new(element, element2, blink, closeEye, left, right, up, down)
+```
 [Square brackets] shows the data type, (round brackets) show the default value
 
 1. **element [Modelpath]**  
@@ -37,8 +37,9 @@ Simple eye object, automatically setting up two eyes:
 
 ## Example usage
 A simple eye object, auto set up for normal eyes:
-
-	local eyes = PirOdd.Eyes.new(MODELPATH.LeftEye, MODELPATH.RightEye, ANIMPATH.blink, ANIMPATH.closeeyes)
+```lua
+local eyes = PirOdd.Eyes.new(MODELPATH.LeftEye, MODELPATH.RightEye, ANIMPATH.blink, ANIMPATH.closeeyes)
+```
 Note that the blink and closedeye animations are optional (set nil to ignore)
 
 # Advanced Usage
@@ -56,7 +57,7 @@ Explicitly define many eyes and their limits in a list:
 
 1. **elements [table]**
   A list of eye elements and their settings, formatted as such:
-```
+```lua
 {
 	part = MODELPATH,
 	left = number or 0.25,
@@ -73,7 +74,7 @@ Explicitly define many eyes and their limits in a list:
   Close eye animation, typically played while sleeping
 
 ## Advanced Example Usage
-
+```lua
 	local eyes = PirOdd.Eyes.newList(
 		{
 			{ -- this is the default for the left eye in the simple call
@@ -101,6 +102,7 @@ Explicitly define many eyes and their limits in a list:
 				sides = false,
 			},
 		}, ANIMPATH.blink, ANIMPATH.closeeyes)
+```
 The list of elements can be as long as needed
 
 ## Parameters:
@@ -174,5 +176,7 @@ Head rotation from last tick
 
 ## Functions
 
-`eyes:ForceBlink()`  
+```lua
+eyes:ForceBlink()
+```  
 Forces a blink animation
