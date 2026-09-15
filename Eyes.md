@@ -42,6 +42,9 @@ A simple eye object, auto set up for normal eyes:
 Note that the blink and closedeye animations are optional (set nil to ignore)
 
 # Advanced Usage
+
+While the above setup will give you the default functionality, this is a more advanced section for users looking for increased customization or the ability to hook extra functionality to the object.
+
 Snippets here assume you have already set up an eye object:  
 `local eyes = PirOdd.Eyes.new(MODELPATH.LeftEye, MODELPATH.RightEye, ANIMPATH.blink, ANIMPATH.closeeyes)`
 
@@ -101,7 +104,8 @@ Explicitly define many eyes and their limits in a list:
 The list of elements can be as long as needed
 
 ## Parameters:
-Listed below are customization fields within the returned table that can be set to change the behavior of the object.
+Listed below are customization fields within the returned table that can be set to change the behavior of the object.  
+The snippet shows the default value of the field
 
 ### closeEye
 
@@ -123,10 +127,14 @@ Set true to disable the random blink
 
 `eyes.eyeShakeMulti = 1`  
 How much eyes will shake from irritation
-### fearFactor
+### fearShakeFactor
 
-`eyes.fearFactor = 1`  
+`eyes.fearShakeFactor = 1`  
 How much eyes will shake from fear (damage)
+### fearScaleFactor
+
+`eyes.fearScaleFactor = 0.3`  
+Smallest multipler eyes will shrink from fear (damage)
 ### dilationAdjustmentSpeed
 
 `eyes.dilationAdjustmentSpeed = 1`  
@@ -143,14 +151,14 @@ Multiplier for biome humidity accelerating blinking
 
 `eyes.irritantBlinkEffect = 1`  
 Multiplier for irritants accelerating blinking
+### dilationScale
+
+`eyes.dilationScale = 0.2`  
+Multipler for how big eyes get at darkest dilation
 
 ## Ticking variables
 These values update every tick and can be referenced by external scripts to monitor the state of the object.
 
-### fear
-
-`number = eyes.fear`  
-Increases when taking damage and slowly reduces when in good health
 ### irritated
 
 `bool = eyes.irritated`  
