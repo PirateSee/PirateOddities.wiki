@@ -12,7 +12,9 @@ If a closed eye animation is provided, it will play while the player is sleeping
 
 # Simple Usage
 
-`local eyes = Eyes.new(element, element2, blink, closeEye, left, right, up, down)`
+Simple eye object, automatically setting up two eyes:
+
+	local eyes = Eyes.new(element, element2, blink, closeEye, left, right, up, down)
 
 [Square brackets] shows the data type, (round brackets) show the default value
 
@@ -36,13 +38,67 @@ If a closed eye animation is provided, it will play while the player is sleeping
 ## Example usage
 A simple eye object, auto set up for normal eyes:
 
-`local eyes = PirOdd.Eyes.new(MODELPATH.LeftEye, MODELPATH.RightEye, ANIMPATH.blink, ANIMPATH.closeeyes)`
+	local eyes = PirOdd.Eyes.new(MODELPATH.LeftEye, MODELPATH.RightEye, ANIMPATH.blink, ANIMPATH.closeeyes)
 Note that the blink and closedeye animations are optional (set nil to ignore)
-
 
 # Advanced Usage
 Snippets here assume you have already set up an eye object:  
 `local eyes = PirOdd.Eyes.new(MODELPATH.LeftEye, MODELPATH.RightEye, ANIMPATH.blink, ANIMPATH.closeeyes)`
+
+## Advanced Constructor
+
+Explicitly define many eyes and their limits in a list:
+
+	local eyes = Eyes.newList(elements, blink, closeEye)
+
+1. **elements [table]**
+  A list of eye elements and their settings, formatted as such:
+```
+{
+	part = MODELPATH,
+	left = number or 0.25,
+	right = number or 1.25,
+	up = number or 0.5,
+	down = number or 0.5,
+	sides = false,
+}
+```
+
+2. **blink [Animation] (nil, optional)**  
+  Blink Animation, played randomly
+3. **closeEye [Animation] (nil, optional)**  
+  Close eye animation, typically played while sleeping
+
+## Advanced Example Usage
+
+	local eyes = PirOdd.Eyes.newList(
+		{
+			{ -- this is the default for the left eye in the simple call
+				part = MODELPATH.LeftEye,
+				left = 0.25,
+				right = 1.25,
+				up = 0.5,
+				down = 0.5,
+				sides = false,
+			},
+			{
+				part = MODELPATH.CenterEye,
+				left = 0.75,
+				right = 0.75,
+				up = 0.75,
+				down = 0.75,
+				sides = false, -- set this for eyes on the side of the head
+			},
+			{ -- this is the default for the right eye in the simple call
+				part = MODELPATH.RightEye,
+				left = 1.25,
+				right = 0.25,
+				up = 0.5,
+				down = 0.5,
+				sides = false,
+			},
+		}, ANIMPATH.blink, ANIMPATH.closeeyes)
+The list of elements can be as long as needed
 
 ## Parameters:
 Listed below are customization fields within the returned table that can be set to change the behavior of the object.
