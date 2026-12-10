@@ -60,7 +60,7 @@ The snippet shows the default value of the field
 ### idleXPeriod
 
 `tail.idleXPeriod = 60`  
-How many ticks for the horizontal tail sway to repeat
+How many ticks for the horizontal tail sway to repeat.  
 Changing this value at runtime may cause the tail to suddenly jerk
 ### idleXIntensity
 
@@ -69,7 +69,7 @@ How many degrees to sway horizontally
 ### idleYPeriod
 
 `tail.idleYPeriod = 40`  
-How many ticks for the vertical tail sway to repeat
+How many ticks for the vertical tail sway to repeat.  
 Changing this value at runtime may cause the tail to suddenly jerk
 ### idleYIntensity
 
@@ -94,12 +94,12 @@ Offset idle sway by this many ticks for each segment down
 ### segmentDecay
 
 `tail.segmentDecay = 0`  
-Multiply tail segment movement intensity by 1/segmentDecay each segment down  
+Multiply tail segment movement intensity by 1/segmentDecay each segment down.  
 Values less than 1 will amplify tail movement instead
 ### tailSpeedMulti
 
-`tail.tailSpeedMulti = 0`  
-Multiplier of tail idle speed
+`tail.tailSpeedMulti = 1`  
+Multiplier of tail idle speed.  
 Use this value to more smoothly transition into faster/slower wagging
 ## Ticking variables
 These values update every tick and can be referenced by external scripts to monitor the state of the object.
