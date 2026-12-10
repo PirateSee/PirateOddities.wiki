@@ -61,6 +61,7 @@ The snippet shows the default value of the field
 
 `tail.idleXPeriod = 60`  
 How many ticks for the horizontal tail sway to repeat
+Changing this value at runtime may cause the tail to suddenly jerk
 ### idleXIntensity
 
 `tail.idleXIntensity = 15`  
@@ -69,6 +70,7 @@ How many degrees to sway horizontally
 
 `tail.idleYPeriod = 40`  
 How many ticks for the vertical tail sway to repeat
+Changing this value at runtime may cause the tail to suddenly jerk
 ### idleYIntensity
 
 `tail.idleYIntensity = 15`  
@@ -98,10 +100,12 @@ Values less than 1 will amplify tail movement instead
 
 `tail.tailSpeedMulti = 0`  
 Multiplier of tail idle speed
+Use this value to more smoothly transition into faster/slower wagging
 ## Ticking variables
 These values update every tick and can be referenced by external scripts to monitor the state of the object.
 
 ### tailTime
 
-`number = eyes.tailTime`  
+`number = tail.tailTime`  
 Current time of idle animation, increases by tailSpeedMulti every tick
+You can set this value at runtime, but it may cause the tail to suddenly jerk
