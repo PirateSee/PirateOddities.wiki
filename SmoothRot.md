@@ -7,8 +7,14 @@ Your avatar structure must look something like this:
     - Left Arm
     - Right Arm
     - Head
+Note that all of these will have their offset rotation set every frame, including the root bone.
 
-Enables smooth body rotation as the player looks around. Will rotate the root, upper body, head, and arms. Also includes an idle leaning animation.
+Enables more natural and smooth body and head rotation as the player looks around. Will rotate the root, upper body, head, and arms.
+Additionally:
+- Body leans with head
+- Idle breathing animation
+- Full body lean as you look around
+- Slight overshoot and spring back
 
 ```lua
 function PirOdd.SmoothRot.new(bodyRoot)
